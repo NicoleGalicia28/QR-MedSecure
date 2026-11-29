@@ -98,6 +98,8 @@ export const ClinicalRecord = sequelize.define(
     prescription: { type: DataTypes.TEXT },
     bloodPressure: { type: DataTypes.STRING },
     weight: { type: DataTypes.STRING },
+    // Validity date for the recorded prescription (30 days from creation).
+    validUntil: { type: DataTypes.DATEONLY },
     // A record is stored as soon as the form is filled in, so "complete" is
     // the only state a clinical record can be in.
     status: { type: DataTypes.STRING, allowNull: false, defaultValue: "complete" },

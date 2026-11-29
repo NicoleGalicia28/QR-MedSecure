@@ -82,7 +82,7 @@ export async function create(req, res) {
     quantity: qty,
     remaining: qty,
     prescribedBy: prescribedBy || req.user?.email || "",
-    validUntil: validUntil || null,
+    validUntil: validUntil ? new Date(validUntil) : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
     status: "active",
   });
   const full = await Prescription.findByPk(row.id, { include: INCLUDE });

@@ -138,6 +138,7 @@ export async function validate(req, res) {
       medicalHistory: r.medicalHistory,
       notes: r.notes,
       prescription: r.prescription,
+      validUntil: r.validUntil,
       bloodPressure: r.bloodPressure,
       weight: r.weight,
       status: r.status,

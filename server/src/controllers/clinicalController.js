@@ -16,6 +16,7 @@ function serialize(r) {
     prescription: r.prescription || "",
     bloodPressure: r.bloodPressure || "",
     weight: r.weight || "",
+    validUntil: r.validUntil || null,
     // A record is complete the moment it is saved, so the status is a fixed
     // value rather than something that can be flipped.
     status: "complete",
@@ -96,6 +97,8 @@ export async function create(req, res) {
     prescription: prescription || "",
     bloodPressure: bloodPressure || "",
     weight: weight || "",
+    // Validity date for the recorded prescription: 30 days from creation.
+    validUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
     // The record is saved as soon as the form is filled in — there is no
     // separate "for review" queue to move it through.
     status: "complete",
@@ -129,6 +132,7 @@ export async function update(req, res) {
     prescription,
     bloodPressure,
     weight,
+    validUntil,
   } = req.body || {};
   await row.update({
     type: type ?? row.type,
@@ -140,6 +144,7 @@ export async function update(req, res) {
     prescription: prescription ?? row.prescription,
     bloodPressure: bloodPressure ?? row.bloodPressure,
     weight: weight ?? row.weight,
+    validUntil: validUntil || row.validUntil,
     // Editing a filled-in record keeps it complete.
     status: "complete",
   });

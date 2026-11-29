@@ -310,6 +310,14 @@ export default function ClinicalRecordDetailPage() {
                         <p style={{ fontSize: 12.5, color: "#1f2937", margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.7 }}>
                           {record.prescription}
                         </p>
+                        {record.validUntil && (
+                          <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
+                            Valid until {fmtDate(record.validUntil)}
+                          </p>
+                        )}
+                        <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
+                          Recorded by {record.recordedBy} on {fmtDate(record.recordedAt)}
+                        </p>
                       </div>
                     )}
                     {currentRx && (
@@ -420,6 +428,11 @@ export default function ClinicalRecordDetailPage() {
                   <p style={{ fontSize: 12.5, color: "#1f2937", margin: "8px 0 0", whiteSpace: "pre-wrap", lineHeight: 1.7 }}>
                     {record.prescription}
                   </p>
+                  {record.validUntil && (
+                    <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
+                      Valid until {fmtDate(record.validUntil)}
+                    </p>
+                  )}
                   <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
                     Recorded by {record.recordedBy} on {fmtDate(record.recordedAt)}
                   </p>

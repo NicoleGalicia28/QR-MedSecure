@@ -813,6 +813,10 @@ export default function ScanDispensePage() {
                           <td>{fmtDate(r.recordedAt) || "—"}</td>
                         </tr>
                         <tr>
+                          <th scope="row">Valid until</th>
+                          <td>{fmtDate(r.validUntil) || "—"}</td>
+                        </tr>
+                        <tr>
                           <th scope="row">Reason for visit</th>
                           <td>{r.reasonForVisit || "—"}</td>
                         </tr>

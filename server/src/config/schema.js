@@ -17,6 +17,7 @@ const MIGRATIONS = [
       medicalHistory: { type: DataTypes.TEXT },
       notes: { type: DataTypes.TEXT },
       prescription: { type: DataTypes.TEXT },
+      validUntil: { type: DataTypes.DATEONLY },
     },
   },
 ];
