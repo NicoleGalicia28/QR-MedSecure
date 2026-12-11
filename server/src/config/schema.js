@@ -137,6 +137,43 @@ export async function ensureSchema() {
     console.warn("[DB] Could not normalise clinical record status:", err.message);
   }
 
+  // Older clinical records and prescriptions predate the 30-day validity rule.
+  // Fill in a validity date (createdAt + 30 days) wherever a prescription
+  // exists but no validity date was stored, so every recorded or issued
+  // prescription shows one. Completed prescriptions still render as "Done".
+  try {
+    const dialect = sequelize.getDialect();
+    const addDays =
+      dialect === "mysql"
+        ? "DATE_ADD(createdAt, INTERVAL 30 DAY)"
+        : "date(createdAt, '+30 days')";
+
+    await sequelize.query(
+      `UPDATE clinical_records SET validUntil = ${addDays}
+       WHERE prescription IS NOT NULL AND prescription <> '' AND validUntil IS NULL`
+    );
+    await sequelize.query(
+      `UPDATE prescriptions SET validUntil = ${addDays} WHERE validUntil IS NULL`
+    );
+
+    const [missingClinical] = await sequelize.query(
+      "SELECT COUNT(*) AS c FROM clinical_records WHERE prescription IS NOT NULL AND prescription <> '' AND validUntil IS NULL"
+    );
+    const [missingRx] = await sequelize.query(
+      "SELECT COUNT(*) AS c FROM prescriptions WHERE validUntil IS NULL"
+    );
+    console.log(
+      `[DB] Prescription validity backfill complete (missing: clinical=${Number(
+        missingClinical?.[0]?.c || 0
+      )}, prescriptions=${Number(missingRx?.[0]?.c || 0)})`
+    );
+  } catch (err) {
+    console.warn(
+      "[DB] Could not backfill prescription validity dates:",
+      err.message
+    );
+  }
+
   // Finally, make the column default agree with the application rule so a row
   // inserted without an explicit status can never land in "for review".
   await fixStatusDefault();

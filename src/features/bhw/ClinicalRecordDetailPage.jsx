@@ -254,7 +254,12 @@ export default function ClinicalRecordDetailPage() {
                 {record.prescription ? (
                   <div className="crd-field-line">
                     <span className="crd-field-line__label">Prescription (recorded)</span>
-                    <span className="crd-field-line__value">{record.prescription}</span>
+                    <span className="crd-field-line__value">
+                      {record.prescription}
+                      {record.validUntil
+                        ? ` · Valid until ${fmtDate(record.validUntil)}`
+                        : " · Valid until —"}
+                    </span>
                   </div>
                 ) : null}
 
@@ -335,8 +340,10 @@ export default function ClinicalRecordDetailPage() {
                           </div>
                           <div className="rx-meta__right">
                             <span className="rx-meta__valid">
-                              • Valid until{" "}
-                              {fmtDate(currentRx.validUntil) || "—"}
+                              •{" "}
+                              {currentRx.status === "completed"
+                                ? "Done"
+                                : `Valid until ${fmtDate(currentRx.validUntil) || "—"}`}
                             </span>
                           </div>
                         </div>
@@ -475,7 +482,9 @@ export default function ClinicalRecordDetailPage() {
                     </div>
 
                     <p className="rx-card__meta">
-                      Valid until {fmtDate(rx.validUntil) || "—"}
+                      {rx.status === "completed"
+                        ? "Done"
+                        : `Valid until ${fmtDate(rx.validUntil) || "—"}`}
                     </p>
 
                     <table className="rx-table">

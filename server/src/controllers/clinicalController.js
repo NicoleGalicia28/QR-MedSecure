@@ -144,7 +144,14 @@ export async function update(req, res) {
     prescription: prescription ?? row.prescription,
     bloodPressure: bloodPressure ?? row.bloodPressure,
     weight: weight ?? row.weight,
-    validUntil: validUntil || row.validUntil,
+    validUntil:
+      validUntil ||
+      row.validUntil ||
+      ((prescription ?? row.prescription)
+        ? new Date(
+            new Date(row.createdAt).getTime() + 30 * 24 * 60 * 60 * 1000
+          )
+        : null),
     // Editing a filled-in record keeps it complete.
     status: "complete",
   });

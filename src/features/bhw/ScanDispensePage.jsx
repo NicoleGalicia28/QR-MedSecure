@@ -954,7 +954,7 @@ export default function ScanDispensePage() {
                           <td>{p.code}</td>
                           <td>{p.quantity}</td>
                           <td>{p.remaining}</td>
-                          <td>{fmtDate(p.validUntil) || "—"}</td>
+                          <td>{p.status === "completed" ? "Done" : (fmtDate(p.validUntil) || "—")}</td>
                           <td>{p.prescribedBy || "—"}</td>
                         </tr>
                       );

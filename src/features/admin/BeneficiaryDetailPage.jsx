@@ -375,7 +375,10 @@ export default function BeneficiaryDetailPage() {
                             </p>
                           </div>
                           <span className="bd-rx-valid">
-                            • Valid until {fmtDate(activeRx.validUntil)}
+                            •{" "}
+                            {activeRx.status === "completed"
+                              ? "Done"
+                              : `Valid until ${fmtDate(activeRx.validUntil)}`}
                           </span>
                         </div>
 
@@ -407,8 +410,10 @@ export default function BeneficiaryDetailPage() {
                         <div className="bd-table-footer">
                           <span>
                             {prescriptions.length} prescription
-                            {prescriptions.length === 1 ? "" : "s"} · valid until{" "}
-                            {fmtDate(activeRx.validUntil)}
+                            {prescriptions.length === 1 ? "" : "s"} ·{" "}
+                            {activeRx.status === "completed"
+                              ? "done"
+                              : `valid until ${fmtDate(activeRx.validUntil)}`}
                           </span>
                         </div>
 
@@ -694,7 +699,7 @@ export default function BeneficiaryDetailPage() {
                         <td>{p.medicine}</td>
                         <td>{p.dosage || "—"}</td>
                         <td>{p.prescribedBy || "—"}</td>
-                        <td>{fmtDate(p.validUntil)}</td>
+                        <td>{p.status === "completed" ? "Done" : fmtDate(p.validUntil)}</td>
                         <td>{p.status || "—"}</td>
                       </tr>
                     ))}
