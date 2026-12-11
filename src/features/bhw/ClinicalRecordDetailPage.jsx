@@ -11,6 +11,7 @@ const TABS = [
   { key: "clinical", label: "Clinical overview" },
   { key: "history", label: "Medical history" },
   { key: "prescriptions", label: "Prescriptions" },
+  { key: "prescription-history", label: "Prescription History" },
   { key: "dispensing", label: "Dispensing history" },
 ];
 
@@ -94,6 +95,10 @@ export default function ClinicalRecordDetailPage() {
 
   const activeList = activeRx.data || [];
   const currentRx = activeList[0] || null;
+  // Completed prescriptions are listed separately under "Prescription History".
+  const completedRx = (allRx.data || []).filter(
+    (rx) => rx.status === "completed"
+  );
 
   // The single record is also the latest medical-history entry.
   const history = [
@@ -482,6 +487,62 @@ export default function ClinicalRecordDetailPage() {
                         ? "Done"
                         : `Valid until ${fmtDate(rx.validUntil) || "—"}`}
                     </p>
+
+                    <table className="rx-table">
+                      <thead>
+                        <tr>
+                          <th>Medicine</th>
+                          <th>Directions</th>
+                          <th>Authorized quantity</th>
+                          <th>Remaining</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td className="rx-table__med">{rx.medicine}</td>
+                          <td>{rx.dosage}</td>
+                          <td>{rx.quantity}</td>
+                          <td>{rx.remaining}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+          {/* ---------- PRESCRIPTION HISTORY TAB ---------- */}
+          {activeTab === "prescription-history" && (
+            <div className="crd-panel">
+              <h2 className="crd-panel__title">Prescription history</h2>
+              <p className="crd-panel__subtitle">
+                Completed prescriptions for this beneficiary.
+              </p>
+
+              {allRx.isLoading && !allRx.data ? (
+                <Loading label="Loading prescription history…" />
+              ) : allRx.error ? (
+                <ErrorState message={allRx.error} onRetry={allRx.refetch} />
+              ) : completedRx.length === 0 ? (
+                <EmptyState
+                  title="No completed prescriptions"
+                  message="Prescriptions appear here once they are completed."
+                />
+              ) : (
+                completedRx.map((rx) => (
+                  <div className="rx-card" key={rx.id}>
+                    <div className="rx-card__head">
+                      <div className="rx-card__tags">
+                        <span className="rx-card__id">{rx.code}</span>
+                        <span className="rx-card__status">• {rx.status}</span>
+                      </div>
+                      <span className="rx-card__prescriber">
+                        {rx.prescriber}
+                      </span>
+                    </div>
+
+                    <p className="rx-card__meta">Done</p>
 
                     <table className="rx-table">
                       <thead>
