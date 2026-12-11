@@ -95,9 +95,13 @@ export default function ClinicalRecordDetailPage() {
 
   const activeList = activeRx.data || [];
   const currentRx = activeList[0] || null;
-  // Completed prescriptions are listed separately under "Prescription History".
+  // Completed prescriptions live under "Prescription History"; the regular
+  // "Prescriptions" tab only shows what is still open.
   const completedRx = (allRx.data || []).filter(
     (rx) => rx.status === "completed"
+  );
+  const openRx = (allRx.data || []).filter(
+    (rx) => rx.status !== "completed"
   );
 
   // The single record is also the latest medical-history entry.
@@ -427,7 +431,8 @@ export default function ClinicalRecordDetailPage() {
             <div className="crd-panel">
               <h2 className="crd-panel__title">All prescriptions</h2>
               <p className="crd-panel__subtitle">
-                Historic and active prescriptions for this beneficiary.
+                Active prescriptions for this beneficiary. Completed ones are
+                under Prescription History.
               </p>
 
               {record.prescription && (
@@ -451,17 +456,19 @@ export default function ClinicalRecordDetailPage() {
                 <Loading label="Loading prescriptions…" />
               ) : allRx.error ? (
                 <ErrorState message={allRx.error} onRetry={allRx.refetch} />
-              ) : (allRx.data || []).length === 0 && !record.prescription ? (
+              ) : openRx.length === 0 && !record.prescription ? (
                 <EmptyState
                   title="No prescriptions"
                   message="No prescriptions are on file for this beneficiary."
                 />
-              ) : (allRx.data || []).length === 0 ? (
+              ) : openRx.length === 0 ? (
                 <p style={{ fontSize: 12.5, color: "#6b7280" }}>
-                  No formal prescriptions have been issued for this beneficiary yet.
+                  {completedRx.length > 0
+                    ? "No active prescriptions. Completed prescriptions are listed under Prescription History."
+                    : "No formal prescriptions have been issued for this beneficiary yet."}
                 </p>
               ) : (
-                (allRx.data || []).map((rx) => (
+                openRx.map((rx) => (
                   <div className="rx-card" key={rx.id}>
                     <div className="rx-card__head">
                       <div className="rx-card__tags">
