@@ -335,7 +335,7 @@ export default function ClinicalRecordDetailPage() {
                           </div>
                           <div className="rx-meta__right">
                             <span className="rx-meta__valid">
-                              • Valid through{" "}
+                              • Valid until{" "}
                               {fmtDate(currentRx.validUntil) || "—"}
                             </span>
                           </div>

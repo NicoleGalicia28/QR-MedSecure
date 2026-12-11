@@ -28,6 +28,8 @@ export default function ClinicalRecordsPage() {
     type: r.type,
     recordedBy: r.recordedBy,
     recordedAt: r.recordedAt,
+    validUntil: r.validUntil,
+    prescription: r.prescription,
   }));
 
   const types = useMemo(
@@ -143,6 +145,7 @@ export default function ClinicalRecordsPage() {
                     <th>Beneficiary ID</th>
                     <th>Type</th>
                     <th>Recorded by</th>
+                    <th>Prescription validity</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -154,6 +157,11 @@ export default function ClinicalRecordsPage() {
                       <td>{r.type}</td>
                       <td>
                         {r.recordedBy} · {fmtDate(r.recordedAt)}
+                      </td>
+                      <td>
+                        {r.prescription && r.validUntil
+                          ? fmtDate(r.validUntil)
+                          : "—"}
                       </td>
                       <td>
                         <Link
@@ -168,7 +176,7 @@ export default function ClinicalRecordsPage() {
                   {filtered.length === 0 && (
                     <tr>
                       <td
-                        colSpan={5}
+                        colSpan={6}
                         style={{
                           textAlign: "center",
                           padding: "30px",

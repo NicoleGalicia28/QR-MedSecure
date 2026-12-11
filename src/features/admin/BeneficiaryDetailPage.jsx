@@ -353,6 +353,9 @@ export default function BeneficiaryDetailPage() {
                             {r.prescription}
                           </p>
                           <p style={{ fontSize: 11, color: "#6b7280", margin: "6px 0 0" }}>
+                            Valid until {fmtDate(r.validUntil) || "—"}
+                          </p>
+                          <p style={{ fontSize: 11, color: "#6b7280", margin: "6px 0 0" }}>
                             Recorded by {r.recordedBy} on {fmtStamp(r.recordedAt)} · {r.code}
                           </p>
                         </div>
@@ -372,7 +375,7 @@ export default function BeneficiaryDetailPage() {
                             </p>
                           </div>
                           <span className="bd-rx-valid">
-                            • Valid through {fmtDate(activeRx.validUntil)}
+                            • Valid until {fmtDate(activeRx.validUntil)}
                           </span>
                         </div>
 
@@ -649,6 +652,9 @@ export default function BeneficiaryDetailPage() {
                     </div>
                     <p style={{ fontSize: 12.5, color: "#1f2937", margin: "8px 0 0", whiteSpace: "pre-wrap", lineHeight: 1.7 }}>
                       {r.prescription}
+                    </p>
+                    <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
+                      Valid until {fmtDate(r.validUntil) || "—"}
                     </p>
                     <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
                       Recorded by {r.recordedBy} on {fmtStamp(r.recordedAt)}

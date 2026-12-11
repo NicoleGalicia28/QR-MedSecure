@@ -95,6 +95,7 @@ export async function getById(req, res) {
       medicalHistory: r.medicalHistory || "",
       notes: r.notes || "",
       prescription: r.prescription || "",
+      validUntil: r.validUntil || null,
       bloodPressure: r.bloodPressure || "",
       weight: r.weight || "",
       // Clinical records are complete as soon as they are saved.
@@ -209,6 +210,7 @@ export async function records(req, res) {
       medicalHistory: r.medicalHistory || "",
       notes: r.notes || "",
       prescription: r.prescription || "",
+      validUntil: r.validUntil || null,
       bloodPressure: r.bloodPressure || "",
       weight: r.weight || "",
       // Clinical records are complete as soon as they are saved.
