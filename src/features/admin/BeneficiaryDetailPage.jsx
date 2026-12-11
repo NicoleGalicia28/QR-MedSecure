@@ -353,10 +353,10 @@ export default function BeneficiaryDetailPage() {
                             {r.prescription}
                           </p>
                           <p style={{ fontSize: 11, color: "#6b7280", margin: "6px 0 0" }}>
-                            Valid until {fmtDate(r.validUntil) || "—"}
-                          </p>
-                          <p style={{ fontSize: 11, color: "#6b7280", margin: "6px 0 0" }}>
                             Recorded by {r.recordedBy} on {fmtStamp(r.recordedAt)} · {r.code}
+                            {r.validUntil
+                              ? ` · Valid until ${fmtDate(r.validUntil)}`
+                              : ""}
                           </p>
                         </div>
                       ))}
@@ -659,10 +659,10 @@ export default function BeneficiaryDetailPage() {
                       {r.prescription}
                     </p>
                     <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
-                      Valid until {fmtDate(r.validUntil) || "—"}
-                    </p>
-                    <p style={{ fontSize: 11, color: "#6b7280", margin: "8px 0 0" }}>
                       Recorded by {r.recordedBy} on {fmtStamp(r.recordedAt)}
+                      {r.validUntil
+                        ? ` · Valid until ${fmtDate(r.validUntil)}`
+                        : ""}
                     </p>
                   </div>
                 ))}

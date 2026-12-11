@@ -133,12 +133,10 @@ export default function BeneficiaryDetailPage() {
                         </div>
                         <div className="crd-entry__meta">
                           {fmtDate(r.recordedAt)} · {r.recordedBy || "—"}
+                          {r.prescription && r.validUntil
+                            ? ` · Valid until ${fmtDate(r.validUntil)}`
+                            : ""}
                         </div>
-                        {r.prescription && r.validUntil ? (
-                          <div className="crd-entry__meta">
-                            Prescription valid until {fmtDate(r.validUntil)}
-                          </div>
-                        ) : null}
                       </div>
                     </Link>
                     <span className="crd-entry__actions">
